@@ -18,13 +18,39 @@ export const registerSchema = z.object({
   password: passwordSchema,
   firstName: z.string().trim().min(1, 'Enter a first name.').max(100),
   lastName: z.string().trim().min(1, 'Enter a last name.').max(100),
-  role: z.enum(['student', 'instructor']).default('student'),
+  role: z.enum(['student', 'instructor', 'admin']).default('student'),
 });
 
 export const loginSchema = z.object({
   email: z.string().trim().email('Enter a valid email.').max(255),
   password: z.string().min(1, 'Enter your password.'),
 });
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email('Enter a valid email.').max(255),
+});
+
+export const verifyResetCodeSchema = z.object({
+  email: z.string().trim().email('Enter a valid email.').max(255),
+  code: z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit code.'),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    email: z.string().trim().email('Enter a valid email.').max(255),
+    code: z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit code.'),
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, 'Confirm your password.'),
+  })
+  .superRefine((value, ctx) => {
+    if (value.password !== value.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['confirmPassword'],
+        message: 'Passwords do not match.',
+      });
+    }
+  });
 
 export const profileSchema = z.object({
   firstName: z.string().trim().min(1).max(100),

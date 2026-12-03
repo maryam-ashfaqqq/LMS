@@ -67,11 +67,11 @@ export function LearnView({ slug }: { slug: string }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-      <aside className="rounded-2xl border border-line bg-cream p-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-auto">
+      <aside className="rounded-2xl border border-line bg-card p-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-auto">
         <p className="text-xs uppercase tracking-wide text-muted">Lessons</p>
         <h1 className="mt-1 font-display text-2xl leading-tight">{course.title}</h1>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper">
-          <div className="h-full bg-accent" style={{ width: `${course.viewer?.progressPercent ?? 0}%` }} />
+          <div className="h-full bg-black" style={{ width: `${course.viewer?.progressPercent ?? 0}%` }} />
         </div>
         <p className="mt-2 text-xs text-muted">{course.viewer?.progressPercent ?? 0}% complete</p>
         <div className="mt-4 space-y-4">
@@ -83,7 +83,7 @@ export function LearnView({ slug }: { slug: string }) {
                   <Link
                     key={lesson.id}
                     href={`/dashboard/student/learn/${slug}?lesson=${lesson.id}`}
-                    className={`block rounded-lg px-2 py-2 text-sm ${selected.id === lesson.id ? 'bg-accent text-white' : 'hover:bg-paper'}`}
+                    className={`block rounded-lg px-2 py-2 text-sm transition-colors duration-300 ${selected.id === lesson.id ? 'bg-button text-white' : 'hover:bg-button-hover hover:text-white'}`}
                   >
                     <span className="block">{lesson.completed ? '✓ ' : ''}{lesson.title}</span>
                     <span className={`text-xs ${selected.id === lesson.id ? 'text-white/70' : 'text-muted'}`}>
@@ -96,7 +96,7 @@ export function LearnView({ slug }: { slug: string }) {
           ))}
         </div>
       </aside>
-      <section className="rounded-2xl border border-line bg-cream p-5">
+      <section className="rounded-2xl border border-line bg-card p-5">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-3xl text-ink">{selected.title}</h2>
           {selected.isPreview ? <Badge>Preview</Badge> : null}
@@ -112,7 +112,7 @@ export function LearnView({ slug }: { slug: string }) {
             {selected.videoUrl ? <LessonMedia url={selected.videoUrl} title={selected.title} /> : <p className="text-sm text-muted">This lesson has no video.</p>}
             {selected.content ? <div className="whitespace-pre-wrap text-sm leading-7 text-ink-soft">{selected.content}</div> : null}
             {selected.resourceUrl ? (
-              <a className="inline-flex text-sm text-pine" href={selected.resourceUrl} target="_blank" rel="noreferrer">
+              <a className="inline-flex text-sm text-ink underline underline-offset-2" href={selected.resourceUrl} target="_blank" rel="noreferrer">
                 Open lesson resource
               </a>
             ) : null}

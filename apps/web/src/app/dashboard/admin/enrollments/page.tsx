@@ -1,7 +1,13 @@
 'use client';
 
-import { AdminEnrollments } from '@/views/AdminViews';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { LoadingBlock } from '@/components/ui';
 
 export default function Page() {
-  return <AdminEnrollments />;
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/admin/enrollments');
+  }, [router]);
+  return <LoadingBlock label="Opening admin" />;
 }

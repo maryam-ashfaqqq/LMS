@@ -52,11 +52,14 @@ export type Course = {
   description: string;
   thumbnailUrl: string | null;
   price: number;
+  compareAtPrice?: number | null;
   isFree: boolean;
   level: CourseLevel;
   language: string;
   status: CourseStatus;
   rejectionReason?: string | null;
+  isFeatured?: boolean;
+  badge?: string | null;
   category: { id: string; name: string; slug: string };
   instructor: InstructorSummary;
   ratingAverage: number | null;

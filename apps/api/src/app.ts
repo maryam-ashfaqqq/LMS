@@ -29,7 +29,7 @@ export function createApp() {
   app.use('/uploads', express.static(config.uploadDir, { index: false }));
 
   app.get('/', (_req, res) => {
-    res.json({ name: 'Oakline API', health: '/api/health' });
+    res.json({ name: 'LearnHub API', health: '/api/health' });
   });
 
   app.use('/api/health', healthRouter);

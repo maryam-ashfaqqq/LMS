@@ -12,7 +12,7 @@ import { CourseArt, Stars } from '@/components/CourseCard';
 import { Badge, ErrorNote, Field, LoadingBlock, buttonClass, fieldClass, statusTone } from '@/components/ui';
 import { ApiError, api, applyFieldErrors, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { formatDate, fullName, levelLabel, minutesLabel, priceLabel } from '@/lib/format';
+import { formatDate, fullName, levelLabel, minutesLabel, money, priceLabel } from '@/lib/format';
 import { useSettings } from '@/lib/settings';
 import { useToast } from '@/lib/toast';
 import type { CourseDetail, PaymentConfig } from '@/lib/types';
@@ -131,7 +131,7 @@ export function CourseDetailView({ slug }: { slug: string }) {
                 </div>
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-                <Link href={`/courses?category=${course.category.slug}`} className="text-pine">{course.category.name}</Link>
+                <Link href={`/courses?category=${course.category.slug}`} className="text-ink underline underline-offset-2">{course.category.name}</Link>
                 <span>·</span>
                 <span>{levelLabel(course.level)}</span>
                 <span>·</span>
@@ -146,7 +146,7 @@ export function CourseDetailView({ slug }: { slug: string }) {
               <h2 className="mt-10 font-display text-3xl">Curriculum</h2>
               <div className="mt-4 space-y-3">
                 {course.sections.map((section) => (
-                  <details key={section.id} open className="rounded-2xl border border-line bg-cream p-4">
+                  <details key={section.id} open className="rounded-2xl border border-line bg-card p-4">
                     <summary className="cursor-pointer font-medium">{section.title}</summary>
                     <ul className="mt-3 space-y-2">
                       {section.lessons.map((lesson) => (
@@ -169,7 +169,7 @@ export function CourseDetailView({ slug }: { slug: string }) {
               <div className="mt-4 space-y-3">
                 {course.reviews.length === 0 ? <p className="text-sm text-muted">No reviews yet.</p> : null}
                 {course.reviews.map((review) => (
-                  <article key={review.id} className="rounded-2xl border border-line bg-cream p-4">
+                  <article key={review.id} className="rounded-2xl border border-line bg-card p-4">
                     <div className="flex items-center justify-between gap-3">
                       <p className="font-medium">{fullName(review.author)}</p>
                       <Stars value={review.rating} />
@@ -181,7 +181,7 @@ export function CourseDetailView({ slug }: { slug: string }) {
               </div>
 
               {course.viewer?.enrolled ? (
-                <form className="mt-6 space-y-4 rounded-2xl border border-line bg-cream p-5" onSubmit={form.handleSubmit(saveReview)}>
+                <form className="mt-6 space-y-4 rounded-2xl border border-line bg-card p-5" onSubmit={form.handleSubmit(saveReview)}>
                   <h3 className="font-display text-2xl">Your review</h3>
                   <Field label="Rating" error={form.formState.errors.rating?.message}>
                     <select className={fieldClass} {...form.register('rating', { valueAsNumber: true })}>
@@ -198,16 +198,24 @@ export function CourseDetailView({ slug }: { slug: string }) {
               ) : null}
             </div>
 
-            <aside className="h-fit rounded-2xl border border-line bg-cream p-5 lg:sticky lg:top-24">
-              <p className="font-display text-4xl text-ink">{priceLabel(course, settings.currency)}</p>
-              <p className="mt-1 text-sm text-muted">{course.enrollmentCount} enrolled · {course.lessonCount} lessons</p>
+            <aside className="h-fit rounded-2xl border border-line bg-card p-5 lg:sticky lg:top-24">
+              <div className="flex items-end gap-3">
+                <p className="font-display text-4xl text-plum">{priceLabel(course, settings.currency)}</p>
+                {course.compareAtPrice && course.compareAtPrice > course.price ? (
+                  <p className="pb-1 text-sm text-muted line-through">{money(course.compareAtPrice, settings.currency)}</p>
+                ) : null}
+              </div>
+              <p className="mt-1 text-sm text-muted">
+                {course.enrollmentCount.toLocaleString()} students · {course.lessonCount} lessons
+                {course.ratingAverage != null ? ` · ${course.ratingAverage.toFixed(1)} rating` : ''}
+              </p>
               {course.viewer?.enrolled ? (
                 <Link href={`/dashboard/student/learn/${course.slug}`} className={`${buttonClass('primary', 'lg')} mt-5 w-full`}>
                   {course.viewer.enrollmentStatus === 'completed' ? 'Review the course' : 'Continue learning'}
                 </Link>
               ) : (
-                <button className={`${buttonClass('clay', 'lg')} mt-5 w-full`} type="button" onClick={() => void enroll()} disabled={busy}>
-                  {busy ? 'Working…' : course.isFree ? 'Enroll for free' : `Buy for ${priceLabel(course, settings.currency)}`}
+                <button className={`${buttonClass('plum', 'lg')} mt-5 w-full`} type="button" onClick={() => void enroll()} disabled={busy}>
+                  {busy ? 'Working…' : course.isFree ? 'Enroll Now' : 'Buy Now'}
                 </button>
               )}
               {!course.isFree && payments && !payments.configured && !course.viewer?.enrolled ? (

@@ -1,7 +1,13 @@
 'use client';
 
-import { AdminCourses } from '@/views/AdminViews';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { LoadingBlock } from '@/components/ui';
 
 export default function Page() {
-  return <AdminCourses />;
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/admin/courses');
+  }, [router]);
+  return <LoadingBlock label="Opening admin" />;
 }

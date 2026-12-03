@@ -66,7 +66,7 @@ export function AdminHome() {
               </li>
             ))}
           </ul>
-          <Link href="/dashboard/admin/users" className={`${buttonClass('secondary', 'sm')} mt-4`}>Manage users</Link>
+          <Link href="/admin/users" className={`${buttonClass('secondary', 'sm')} mt-4`}>Manage users</Link>
         </Panel>
         <Panel>
           <h2 className="font-display text-2xl">Recent courses</h2>
@@ -78,7 +78,7 @@ export function AdminHome() {
               </li>
             ))}
           </ul>
-          <Link href="/dashboard/admin/courses" className={`${buttonClass('secondary', 'sm')} mt-4`}>Review courses</Link>
+          <Link href="/admin/courses" className={`${buttonClass('secondary', 'sm')} mt-4`}>Review courses</Link>
         </Panel>
       </div>
     </div>
@@ -155,7 +155,7 @@ export function AdminUsers() {
       {result && result.data.length === 0 ? <div className="mt-6"><EmptyState title="No matching users" body="Try another name, email, or role." /></div> : null}
       <div className="mt-5 space-y-3">
         {result?.data.map((person) => (
-          <article key={person.id} className="rounded-2xl border border-line bg-cream p-4">
+          <article key={person.id} className="rounded-2xl border border-line bg-card p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-medium">{person.firstName} {person.lastName}</p>
@@ -213,7 +213,8 @@ export function AdminUsers() {
             <Field label="First name" error={form.formState.errors.firstName?.message}><input className={fieldClass} {...form.register('firstName')} /></Field>
             <Field label="Last name" error={form.formState.errors.lastName?.message}><input className={fieldClass} {...form.register('lastName')} /></Field>
             <Field label="Email" error={form.formState.errors.email?.message}><input className={fieldClass} type="email" {...form.register('email')} /></Field>
-            <Field label="Password" error={form.formState.errors.password?.message} hint="At least 8 characters, with a letter and a number."><input className={fieldClass} type="password" {...form.register('password')} /></Field>
+            <input type="text" name="username" autoComplete="username" style={{ display: 'none' }} />
+            <Field label="Password" error={form.formState.errors.password?.message} hint="At least 8 characters, with a letter and a number."><input className={fieldClass} type="password" autoComplete="new-password" {...form.register('password')} /></Field>
             <Field label="Role" error={form.formState.errors.role?.message}>
               <select className={fieldClass} {...form.register('role')}>
                 <option value="student">Student</option>
@@ -282,7 +283,7 @@ export function AdminCourses() {
       {rows && rows.length === 0 ? <div className="mt-6"><EmptyState title="No courses in this state" body="Submitted courses land in Pending review." /></div> : null}
       <div className="mt-5 space-y-3">
         {rows?.map((course) => (
-          <article key={course.id} className="rounded-2xl border border-line bg-cream p-4">
+          <article key={course.id} className="rounded-2xl border border-line bg-card p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-display text-2xl">{course.title}</p>
@@ -378,7 +379,7 @@ export function AdminCategories() {
       {!rows && !error ? <LoadingBlock /> : null}
       <div className="mt-4 space-y-3">
         {rows?.map((category) => (
-          <article key={category.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-cream p-4">
+          <article key={category.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4">
             <div>
               <p className="font-medium">{category.name}</p>
               <p className="text-sm text-muted">{category.description || 'No description'} · {category.courseCount} courses</p>
@@ -497,7 +498,7 @@ export function AdminEnrollments() {
       {rows && rows.length === 0 ? <div className="mt-6"><EmptyState title="No enrollments" body="Grants and student enrollments will show in this list." /></div> : null}
       <div className="mt-4 space-y-3">
         {rows?.map((row) => (
-          <article key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-cream p-4 text-sm">
+          <article key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4 text-sm">
             <div>
               <p className="font-medium">{row.student.firstName} {row.student.lastName} · {row.course.title}</p>
               <p className="text-muted">{row.student.email} · {row.source.replaceAll('_', ' ')} · {row.progressPercent}% · {formatDate(row.enrolledAt)}</p>
@@ -539,7 +540,7 @@ export function AdminPayments() {
   return (
     <div>
       <h1 className="font-display text-4xl">Payments</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">Oakline stores provider references and amounts. It does not store card numbers, and it does not mark an order paid unless the provider confirms it.</p>
+      <p className="mt-2 max-w-2xl text-sm text-muted">LearnHub stores provider references and amounts. It does not store card numbers, and it does not mark an order paid unless the provider confirms it.</p>
       {config ? (
         <Panel className="mt-5">
           <p className="text-sm">Provider: <span className="font-medium">{config.provider}</span></p>
@@ -550,7 +551,7 @@ export function AdminPayments() {
       {!rows && !error ? <LoadingBlock /> : null}
       {rows && rows.length === 0 ? <div className="mt-6"><EmptyState title="No payment records" body="A record appears when a learner starts checkout for a paid course." /></div> : null}
       {rows && rows.length > 0 ? (
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-cream">
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-card">
           <table className="min-w-full text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>

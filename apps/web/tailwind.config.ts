@@ -1,41 +1,56 @@
 import type { Config } from 'tailwindcss';
 
+const withAlpha = (variable: string) => `rgb(var(${variable}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: 'class',
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#1A2E25',
-          soft: '#3E5348',
+          DEFAULT: withAlpha('--color-ink'),
+          soft: withAlpha('--color-ink-soft'),
         },
-        paper: '#F5EFE6',
-        cream: '#FFFBF5',
-        line: '#E6D9C8',
+        paper: withAlpha('--color-paper'),
+        cream: withAlpha('--color-cream'),
+        card: withAlpha('--color-card'),
+        input: withAlpha('--color-input'),
+        nav: withAlpha('--color-nav'),
+        line: withAlpha('--color-line'),
+        plum: {
+          DEFAULT: '#6E224F',
+          deep: '#3A0F2C',
+          mist: withAlpha('--color-plum-mist'),
+        },
         pine: {
-          DEFAULT: '#1B4332',
-          deep: '#102A1F',
-          mid: '#2D6A4F',
-          mist: '#E7F0EB',
+          DEFAULT: '#000000',
+          deep: '#000000',
+          mid: '#333333',
+          mist: withAlpha('--color-plum-mist'),
         },
         accent: {
-          DEFAULT: '#7C3AED',
-          deep: '#6D28D9',
-          mist: '#F3E8FF',
+          DEFAULT: '#000000',
+          deep: '#111111',
+          mist: withAlpha('--color-plum-mist'),
         },
         clay: {
-          DEFAULT: '#7C3AED',
-          deep: '#6D28D9',
-          mist: '#F3E8FF',
+          DEFAULT: '#6E224F',
+          deep: '#3A0F2C',
+          mist: withAlpha('--color-plum-mist'),
         },
-        muted: '#5C6E64',
+        muted: withAlpha('--color-muted'),
+        button: {
+          DEFAULT: '#6E224F',
+          hover: '#4A1438',
+        },
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'Georgia', 'serif'],
       },
       boxShadow: {
-        card: '0 18px 50px rgba(16, 42, 31, 0.08)',
+        card: '0 18px 50px rgba(0, 0, 0, 0.08)',
       },
     },
   },

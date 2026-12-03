@@ -5,7 +5,7 @@ import { api } from './api';
 import type { PublicSettings } from './types';
 
 const defaults: PublicSettings = {
-  site_name: 'Oakline',
+  site_name: 'LearnHub',
   tagline: 'Courses taught with the care of a studio.',
   support_email: '',
   allow_instructor_registration: 'true',

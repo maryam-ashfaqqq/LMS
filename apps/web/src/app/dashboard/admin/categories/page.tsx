@@ -1,7 +1,13 @@
 'use client';
 
-import { AdminCategories } from '@/views/AdminViews';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { LoadingBlock } from '@/components/ui';
 
 export default function Page() {
-  return <AdminCategories />;
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/admin/categories');
+  }, [router]);
+  return <LoadingBlock label="Opening admin" />;
 }

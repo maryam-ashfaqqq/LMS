@@ -38,7 +38,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={toast.id}
             role="status"
             className={`pointer-events-auto rounded-xl border px-4 py-3 text-sm shadow-card ${
-              toast.tone === 'error' ? 'border-red-200 bg-white text-red-800' : 'border-accent/20 bg-accent text-white'
+              toast.tone === 'error'
+                ? 'border-red-200 bg-white text-red-800 dark:border-red-500/40 dark:bg-[#1A1A2E] dark:text-red-200'
+                : 'border-black/10 bg-black text-white'
             }`}
           >
             {toast.message}

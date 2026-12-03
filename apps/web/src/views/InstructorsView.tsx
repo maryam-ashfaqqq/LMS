@@ -36,7 +36,7 @@ export function InstructorsView() {
         ) : null}
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {people.map((person) => (
-            <Link key={person.id} href={`/instructors/${person.id}`} className="rounded-2xl border border-line bg-cream p-5">
+            <Link key={person.id} href={`/instructors/${person.id}`} className="rounded-2xl border border-line bg-card p-5">
               <p className="font-display text-3xl text-ink">{fullName(person)}</p>
               <p className="mt-1 text-sm text-muted">{person.headline || 'Instructor'}</p>
               <p className="mt-3 line-clamp-3 text-sm leading-6 text-ink-soft">{person.bio}</p>
@@ -73,7 +73,7 @@ export function InstructorProfileView({ id }: { id: string }) {
         {error ? <ErrorNote message={error} /> : null}
         {profile ? (
           <>
-            <p className="text-xs uppercase tracking-[0.18em] text-pine">Instructor</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-muted">Instructor</p>
             <h1 className="mt-2 font-display text-5xl text-ink">{fullName(profile.instructor)}</h1>
             <p className="mt-3 text-lg text-ink-soft">{profile.instructor.headline}</p>
             <p className="mt-4 max-w-3xl whitespace-pre-wrap text-sm leading-7 text-muted">{profile.instructor.bio}</p>

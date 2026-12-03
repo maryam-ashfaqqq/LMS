@@ -128,6 +128,7 @@ export function SettingsView() {
           })}
         >
           {password.formState.errors.root ? <ErrorNote message={password.formState.errors.root.message || 'Could not update password.'} /> : null}
+          <input type="text" name="username" autoComplete="username" style={{ display: 'none' }} />
           <Field label="Current password" error={password.formState.errors.currentPassword?.message}>
             <input className={fieldClass} type="password" autoComplete="current-password" {...password.register('currentPassword')} />
           </Field>

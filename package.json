@@ -1,20 +1,20 @@
 {
-  "name": "oakline",
+  "name": "learnhub",
   "private": true,
   "version": "1.0.0",
-  "description": "Oakline learning management system",
+  "description": "LearnHub learning management system",
   "workspaces": [
     "apps/web",
     "apps/api"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c green,blue \"npm run dev -w @oakline/api\" \"npm run dev -w @oakline/web\"",
-    "dev:api": "npm run dev -w @oakline/api",
-    "dev:web": "npm run dev -w @oakline/web",
-    "build": "npm run build -w @oakline/api && npm run build -w @oakline/web",
-    "typecheck": "npm run typecheck -w @oakline/api && npm run typecheck -w @oakline/web",
-    "lint": "npm run lint -w @oakline/web",
-    "db:setup": "npm run db:setup -w @oakline/api"
+    "dev": "concurrently -n api,web -c black,magenta \"npm run dev -w @learnhub/api\" \"npm run dev -w @learnhub/web\"",
+    "dev:api": "npm run dev -w @learnhub/api",
+    "dev:web": "npm run dev -w @learnhub/web",
+    "build": "npm run build -w @learnhub/api && npm run build -w @learnhub/web",
+    "typecheck": "npm run typecheck -w @learnhub/api && npm run typecheck -w @learnhub/web",
+    "lint": "npm run lint -w @learnhub/web",
+    "db:setup": "npm run db:setup -w @learnhub/api"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

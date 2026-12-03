@@ -1,4 +1,4 @@
--- Oakline LMS schema.
+-- LearnHub LMS schema.
 -- Applied to the live database named in DB_NAME. Tables are created only if they are missing.
 -- This file contains no accounts, courses, or other records.
 
@@ -43,11 +43,15 @@ CREATE TABLE IF NOT EXISTS courses (
   description TEXT NOT NULL,
   thumbnail_url VARCHAR(500) NULL,
   price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  compare_at_price DECIMAL(10,2) NULL,
   is_free TINYINT(1) NOT NULL DEFAULT 0,
   level ENUM('beginner', 'intermediate', 'advanced') NOT NULL DEFAULT 'beginner',
   language VARCHAR(40) NOT NULL DEFAULT 'English',
   status ENUM('draft', 'pending', 'published', 'rejected') NOT NULL DEFAULT 'draft',
   rejection_reason VARCHAR(500) NULL,
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  showcase_students INT NULL,
+  showcase_rating DECIMAL(3,2) NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -55,6 +59,7 @@ CREATE TABLE IF NOT EXISTS courses (
   KEY idx_courses_status (status),
   KEY idx_courses_category (category_id),
   KEY idx_courses_instructor (instructor_id),
+  KEY idx_courses_featured (is_featured),
   CONSTRAINT fk_courses_instructor FOREIGN KEY (instructor_id) REFERENCES users (id),
   CONSTRAINT fk_courses_category FOREIGN KEY (category_id) REFERENCES categories (id),
   CONSTRAINT chk_courses_price CHECK (price >= 0),
@@ -198,4 +203,18 @@ CREATE TABLE IF NOT EXISTS platform_settings (
   setting_value TEXT NOT NULL,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (setting_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS password_reset_codes (
+  id CHAR(36) NOT NULL,
+  user_id CHAR(36) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  code VARCHAR(10) NOT NULL,
+  expires_at TIMESTAMP NOT NULL,
+  used_at TIMESTAMP NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_reset_email (email),
+  KEY idx_reset_user (user_id),
+  CONSTRAINT fk_reset_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

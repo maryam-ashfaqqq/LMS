@@ -13,7 +13,7 @@ healthRouter.get(
       await query<RowDataPacket>('SELECT 1 AS ok');
       res.json({
         status: 'ok',
-        service: 'oakline-api',
+        service: 'learnhub-api',
         database: 'up',
         latencyMs: Date.now() - started,
         time: new Date().toISOString(),
@@ -21,7 +21,7 @@ healthRouter.get(
     } catch {
       res.status(503).json({
         status: 'degraded',
-        service: 'oakline-api',
+        service: 'learnhub-api',
         database: 'down',
         latencyMs: Date.now() - started,
         time: new Date().toISOString(),

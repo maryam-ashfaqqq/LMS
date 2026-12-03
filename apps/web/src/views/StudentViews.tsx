@@ -42,7 +42,7 @@ export function StudentHome() {
       ) : null}
       <div className="mt-6 grid gap-4">
         {rows?.map((row) => (
-          <article key={row.id} className="grid gap-4 rounded-2xl border border-line bg-cream p-4 sm:grid-cols-[160px_1fr] ">
+          <article key={row.id} className="grid gap-4 rounded-2xl border border-line bg-card p-4 sm:grid-cols-[160px_1fr] ">
             <div className="aspect-[16/10] overflow-hidden rounded-xl">
               <CourseArt title={row.course.title} url={row.course.thumbnailUrl} />
             </div>
@@ -53,7 +53,7 @@ export function StudentHome() {
               </div>
               <p className="mt-1 text-sm text-muted">{row.course.instructorName} · {priceLabel(row.course, settings.currency)}</p>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper">
-                <div className="h-full bg-accent" style={{ width: `${Math.min(100, row.progressPercent)}%` }} />
+                <div className="h-full bg-black" style={{ width: `${Math.min(100, row.progressPercent)}%` }} />
               </div>
               <p className="mt-2 text-xs text-muted">{row.completedLessons} of {row.totalLessons} lessons · {row.progressPercent}%</p>
               <Link href={`/dashboard/student/learn/${row.course.slug}`} className={`${buttonClass('primary', 'sm')} mt-4`}>
@@ -92,7 +92,7 @@ export function StudentCertificates() {
       ) : null}
       <div className="mt-6 grid gap-4">
         {rows?.map((certificate) => (
-          <article key={certificate.code} className="rounded-2xl border border-line bg-cream p-5">
+          <article key={certificate.code} className="rounded-2xl border border-line bg-card p-5">
             <h2 className="font-display text-2xl">{certificate.courseTitle}</h2>
             <p className="mt-1 text-sm text-muted">Issued {formatDate(certificate.issuedAt)} · {certificate.studentName}</p>
             <p className="mt-3 font-mono text-sm">{certificate.code}</p>
@@ -138,15 +138,15 @@ export function StudentOrders() {
   return (
     <div>
       <h1 className="font-display text-4xl text-ink">Orders</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">An order becomes paid only after the payment provider confirms it. Card numbers are never stored by Oakline.</p>
-      {notice ? <p className="mt-4 rounded-xl bg-accent-mist px-4 py-3 text-sm text-accent">{notice}</p> : null}
+      <p className="mt-2 max-w-2xl text-sm text-muted">An order becomes paid only after the payment provider confirms it. Card numbers are never stored by LearnHub.</p>
+      {notice ? <p className="mt-4 rounded-xl bg-black/5 px-4 py-3 text-sm text-ink">{notice}</p> : null}
       {error ? <div className="mt-4"><ErrorNote message={error} /></div> : null}
       {!rows && !error ? <LoadingBlock /> : null}
       {rows && rows.length === 0 ? (
         <div className="mt-6"><EmptyState title="No orders" body="Free enrollments do not create a payment. Paid checkout appears here after it is started." /></div>
       ) : null}
       {rows && rows.length > 0 ? (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-cream">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-card">
           <table className="min-w-full text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>
@@ -160,7 +160,7 @@ export function StudentOrders() {
             <tbody>
               {rows.map((order) => (
                 <tr key={order.id} className="border-b border-line last:border-0">
-                  <td className="px-4 py-3"><Link className="text-pine" href={`/courses/${order.course.slug}`}>{order.course.title}</Link></td>
+                  <td className="px-4 py-3"><Link className="text-ink underline underline-offset-2" href={`/courses/${order.course.slug}`}>{order.course.title}</Link></td>
                   <td className="px-4 py-3">{priceLabel({ isFree: false, price: order.amount }, order.currency)}</td>
                   <td className="px-4 py-3"><Badge tone={statusTone(order.status)}>{order.status}</Badge></td>
                   <td className="px-4 py-3">{order.payment ? `${order.payment.provider} · ${order.payment.status}` : '—'}</td>

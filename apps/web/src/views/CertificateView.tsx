@@ -51,8 +51,8 @@ export function CertificateView({ code }: { code: string }) {
         {loading ? <LoadingBlock label="Checking certificate" /> : null}
         {error ? <ErrorNote message={error} /> : null}
         {certificate ? (
-          <article className="rounded-[28px] border border-line bg-cream px-8 py-12 text-center shadow-card">
-            <p className="text-xs uppercase tracking-[0.22em] text-pine">{settings.site_name}</p>
+          <article className="rounded-[28px] border border-line bg-card px-8 py-12 text-center shadow-card">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted">{settings.site_name}</p>
             <h1 className="mt-4 font-display text-5xl text-ink">Certificate of completion</h1>
             <p className="mt-6 text-muted">This certifies that</p>
             <p className="mt-2 font-display text-4xl text-ink">{certificate.studentName}</p>

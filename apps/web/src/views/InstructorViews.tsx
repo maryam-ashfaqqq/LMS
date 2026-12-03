@@ -94,7 +94,7 @@ function CourseTable({
   currency: string;
 }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-cream">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-card">
       <table className="min-w-full text-left text-sm">
         <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
           <tr>
@@ -109,7 +109,7 @@ function CourseTable({
         <tbody>
           {rows.map((row) => (
             <tr key={row.id} className="border-b border-line last:border-0">
-              <td className="px-4 py-3"><Link className="font-medium text-pine" href={`/dashboard/instructor/courses/${row.id}`}>{row.title}</Link></td>
+              <td className="px-4 py-3"><Link className="font-medium text-ink underline underline-offset-2" href={`/dashboard/instructor/courses/${row.id}`}>{row.title}</Link></td>
               <td className="px-4 py-3"><Badge tone={statusTone(row.status)}>{statusLabel(row.status)}</Badge></td>
               <td className="px-4 py-3">{row.students}</td>
               <td className="px-4 py-3">{row.averageRating == null ? '—' : row.averageRating.toFixed(1)}</td>
@@ -160,7 +160,7 @@ export function InstructorCourses() {
       {result && result.data.length === 0 ? <div className="mt-6"><EmptyState title="Nothing in this filter" body="Create a course or choose another status." /></div> : null}
       <div className="mt-6 grid gap-3">
         {result?.data.map((course) => (
-          <Link key={course.id} href={`/dashboard/instructor/courses/${course.id}`} className="rounded-2xl border border-line bg-cream p-4">
+          <Link key={course.id} href={`/dashboard/instructor/courses/${course.id}`} className="rounded-2xl border border-line bg-card p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-display text-2xl">{course.title}</p>
@@ -322,13 +322,13 @@ export function CourseStudents({ id }: { id: string }) {
 
   return (
     <div>
-      <Link href={`/dashboard/instructor/courses/${id}`} className="text-sm text-pine">Back to course</Link>
+      <Link href={`/dashboard/instructor/courses/${id}`} className="text-sm text-ink underline underline-offset-2">Back to course</Link>
       <h1 className="mt-2 font-display text-4xl text-ink">Enrolled students</h1>
       {error ? <div className="mt-4"><ErrorNote message={error} /></div> : null}
       {!rows && !error ? <LoadingBlock /> : null}
       {rows && rows.length === 0 ? <div className="mt-6"><EmptyState title="No enrollments" body="Students appear here after a free enrollment, a confirmed payment, or an admin grant." /></div> : null}
       {rows && rows.length > 0 ? (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-cream">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-card">
           <table className="min-w-full text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>

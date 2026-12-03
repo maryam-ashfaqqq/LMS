@@ -75,12 +75,15 @@ export function CoursesView() {
   return (
     <SiteFrame>
       <div className="mx-auto max-w-6xl px-5 py-10">
-        <p className="text-xs uppercase tracking-[0.18em] text-pine">Catalog</p>
-        <h1 className="mt-2 font-display text-5xl text-ink">Courses</h1>
+        <p className="text-xs uppercase tracking-[0.18em] text-plum">Catalog</p>
+        <h1 className="mt-2 font-display text-5xl text-ink">
+          Courses
+          <span className="mt-3 block h-1 w-16 rounded-full bg-plum" />
+        </h1>
         <p className="mt-3 max-w-2xl text-muted">Search published courses, then filter by subject, level, and price.</p>
 
         <form
-          className="mt-8 grid gap-3 rounded-2xl border border-line bg-cream p-4 md:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))_auto]"
+          className="mt-8 grid gap-3 rounded-2xl border border-line bg-card p-4 md:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))_auto]"
           onSubmit={(event) => {
             event.preventDefault();
             update({ search });

@@ -5,6 +5,8 @@ import mysql from 'mysql2/promise';
 import { config } from '../config';
 import type { RowDataPacket } from 'mysql2';
 import { exec, pool, query } from './pool';
+import { ensureDemoCourse } from './demoCourse';
+import { ensureMigrations } from './migrate';
 import { settingDefaults } from './settings';
 import { hashPassword } from '../lib/password';
 
@@ -62,12 +64,23 @@ export async function ensureDatabase() {
     await connection.end();
   }
 
+  await ensureMigrations();
+
   for (const [key, value] of Object.entries(settingDefaults)) {
     await exec(
       `INSERT IGNORE INTO platform_settings (setting_key, setting_value) VALUES (:key, :value)`,
       { key, value },
     );
   }
+
+  // Prefer LearnHub as the public site name going forward.
+  await exec(
+    `UPDATE platform_settings SET setting_value = 'LearnHub' WHERE setting_key = 'site_name' AND setting_value IN ('Oakline', 'oakline')`,
+  );
+  await exec(
+    `INSERT INTO platform_settings (setting_key, setting_value) VALUES ('site_name', 'LearnHub')
+     ON DUPLICATE KEY UPDATE setting_value = IF(setting_value IN ('Oakline', 'oakline', ''), 'LearnHub', setting_value)`,
+  );
 
   if (config.adminEmail && config.adminPassword) {
     const admins = await query<RowDataPacket & { id: string; email: string }>(
@@ -101,7 +114,7 @@ export async function ensureDatabase() {
         }
       }
     }
-    for (const leftover of ['admin@oakline.app', 'NEW_EMAIL']) {
+    for (const leftover of ['admin@oakline.app', 'admin@learnhub.app', 'NEW_EMAIL']) {
       if (leftover === config.adminEmail) continue;
       try {
         await exec("DELETE FROM users WHERE email = :email AND role = 'admin'", { email: leftover });
@@ -110,6 +123,8 @@ export async function ensureDatabase() {
       }
     }
   }
+
+  await ensureDemoCourse();
 }
 
 async function main() {

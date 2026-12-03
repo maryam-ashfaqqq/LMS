@@ -1,6 +1,19 @@
 import type { NextFunction, Request, Response } from 'express';
 import { HttpError } from '../lib/httpError';
 
+function isDbConnectionError(error: unknown): boolean {
+  const code = (error as { code?: string }).code;
+  return [
+    'ECONNREFUSED',
+    'ECONNRESET',
+    'ETIMEDOUT',
+    'ENOTFOUND',
+    'PROTOCOL_CONNECTION_LOST',
+    'ER_ACCESS_DENIED_ERROR',
+    'ER_BAD_DB_ERROR',
+  ].includes(code ?? '');
+}
+
 export function notFoundHandler(req: Request, res: Response): void {
   res.status(404).json({
     error: {
@@ -38,6 +51,27 @@ export function errorHandler(error: unknown, _req: Request, res: Response, _next
       error: {
         message: 'The upload was rejected. Check the file type and size.',
         code: 'UPLOAD_ERROR',
+      },
+    });
+    return;
+  }
+
+  if (maybeMulter.code === 'ER_DUP_ENTRY') {
+    res.status(400).json({
+      error: {
+        message: 'That record already exists.',
+        code: 'DUPLICATE',
+      },
+    });
+    return;
+  }
+
+  if (isDbConnectionError(error)) {
+    console.error(error);
+    res.status(503).json({
+      error: {
+        message: 'The database is temporarily unavailable. Check DATABASE connection settings in apps/api/.env.',
+        code: 'DB_UNAVAILABLE',
       },
     });
     return;

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { api, dashboardPath, safeNext } from './api';
 import type { User } from './types';
 
-const TOKEN_KEY = 'oakline.token';
+const TOKEN_KEY = 'learnhub.token';
 
 type AuthContextValue = {
   user: User | null;
@@ -17,7 +17,7 @@ type AuthContextValue = {
     password: string;
     firstName: string;
     lastName: string;
-    role: 'student' | 'instructor';
+    role: 'student' | 'instructor' | 'admin';
   }, next?: string | null) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [applySession]);
 
   const register = useCallback(async (
-    input: { email: string; password: string; firstName: string; lastName: string; role: 'student' | 'instructor' },
+    input: { email: string; password: string; firstName: string; lastName: string; role: 'student' | 'instructor' | 'admin' },
     next?: string | null,
   ) => {
     const result = await api<{ token: string; user: User }>('/api/auth/register', {

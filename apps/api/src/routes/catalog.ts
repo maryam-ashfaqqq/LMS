@@ -29,7 +29,26 @@ export const catalogRouter = Router();
 catalogRouter.get(
   '/settings',
   asyncHandler(async (_req, res) => {
-    res.json({ settings: await getSettings() });
+    try {
+      res.json({ settings: await getSettings() });
+    } catch (error) {
+      const code = (error as { code?: string }).code;
+      if (
+        [
+          'ECONNREFUSED',
+          'ECONNRESET',
+          'ETIMEDOUT',
+          'ENOTFOUND',
+          'PROTOCOL_CONNECTION_LOST',
+          'ER_ACCESS_DENIED_ERROR',
+          'ER_BAD_DB_ERROR',
+          'ER_NO_SUCH_TABLE',
+        ].includes(code ?? '')
+      ) {
+        throw new HttpError(503, 'Settings are temporarily unavailable. Check the database connection.', 'DB_UNAVAILABLE');
+      }
+      throw error;
+    }
   }),
 );
 

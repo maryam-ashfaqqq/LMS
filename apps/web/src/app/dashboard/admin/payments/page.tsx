@@ -1,7 +1,13 @@
 'use client';
 
-import { AdminPayments } from '@/views/AdminViews';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { LoadingBlock } from '@/components/ui';
 
 export default function Page() {
-  return <AdminPayments />;
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/admin/payments');
+  }, [router]);
+  return <LoadingBlock label="Opening admin" />;
 }

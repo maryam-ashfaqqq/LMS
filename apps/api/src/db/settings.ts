@@ -2,7 +2,7 @@ import type { RowDataPacket } from 'mysql2';
 import { exec, query } from './pool';
 
 export const settingDefaults = {
-  site_name: 'Oakline',
+  site_name: 'LearnHub',
   tagline: 'Courses taught with the care of a studio.',
   support_email: '',
   allow_instructor_registration: 'true',

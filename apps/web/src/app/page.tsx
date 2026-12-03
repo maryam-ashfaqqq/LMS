@@ -1,5 +1,11 @@
-import { HomeView } from '@/views/HomeView';
+import { Suspense } from 'react';
+import { SplashScreen } from '@/components/SplashScreen';
+import { SiteEntry } from '@/views/SiteEntry';
 
 export default function Page() {
-  return <HomeView />;
+  return (
+    <Suspense fallback={<SplashScreen />}>
+      <SiteEntry />
+    </Suspense>
+  );
 }

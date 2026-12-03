@@ -13,11 +13,15 @@ export type CourseRow = RowDataPacket & {
   description: string;
   thumbnail_url: string | null;
   price: number;
+  compare_at_price: number | null;
   is_free: number;
   level: CourseLevel;
   language: string;
   status: CourseStatus;
   rejection_reason: string | null;
+  is_featured: number;
+  showcase_students: number | null;
+  showcase_rating: number | null;
   created_at: unknown;
   updated_at: unknown;
   category_id: string;
@@ -36,8 +40,9 @@ export type CourseRow = RowDataPacket & {
 
 const courseSelect = `
   SELECT
-    c.id, c.slug, c.title, c.subtitle, c.description, c.thumbnail_url, c.price, c.is_free,
-    c.level, c.language, c.status, c.rejection_reason, c.created_at, c.updated_at,
+    c.id, c.slug, c.title, c.subtitle, c.description, c.thumbnail_url, c.price, c.compare_at_price, c.is_free,
+    c.level, c.language, c.status, c.rejection_reason, c.is_featured, c.showcase_students, c.showcase_rating,
+    c.created_at, c.updated_at,
     cat.id AS category_id, cat.name AS category_name, cat.slug AS category_slug,
     u.id AS instructor_id, u.first_name AS instructor_first_name, u.last_name AS instructor_last_name,
     u.headline AS instructor_headline, u.avatar_url AS instructor_avatar_url,
@@ -59,10 +64,12 @@ export function mapCourse(row: CourseRow, includeModeration = false) {
     description: row.description,
     thumbnailUrl: row.thumbnail_url,
     price: asNumber(row.price),
+    compareAtPrice: asNullableNumber(row.compare_at_price),
     isFree: asBool(row.is_free),
     level: row.level,
     language: row.language,
     status: row.status,
+    isFeatured: asBool(row.is_featured),
     ...(includeModeration ? { rejectionReason: row.rejection_reason } : {}),
     category: { id: row.category_id, name: row.category_name, slug: row.category_slug },
     instructor: {
@@ -72,10 +79,11 @@ export function mapCourse(row: CourseRow, includeModeration = false) {
       headline: row.instructor_headline,
       avatarUrl: row.instructor_avatar_url,
     },
-    ratingAverage: asNullableNumber(row.rating_average),
+    ratingAverage: asNullableNumber(row.showcase_rating) ?? asNullableNumber(row.rating_average),
     ratingCount: asNumber(row.rating_count),
-    enrollmentCount: asNumber(row.enrollment_count),
+    enrollmentCount: asNullableNumber(row.showcase_students) ?? asNumber(row.enrollment_count),
     lessonCount: asNumber(row.lesson_count),
+    badge: asBool(row.is_featured) ? 'Best Seller' : asNumber(row.enrollment_count) === 0 ? 'New' : null,
     createdAt: iso(row.created_at),
     updatedAt: iso(row.updated_at),
   };
@@ -130,7 +138,8 @@ export async function listCourses(input: ListInput) {
     rating: 'rating_average DESC, c.created_at DESC',
     price_asc: 'c.price ASC, c.created_at DESC',
     price_desc: 'c.price DESC, c.created_at DESC',
-    popular: 'enrollment_count DESC, c.created_at DESC',
+    popular: 'c.is_featured DESC, COALESCE(c.showcase_students, enrollment_count) DESC, c.created_at DESC',
+    featured: 'c.is_featured DESC, c.created_at DESC',
   };
   const sort = typeof input.sort === 'string' && sorts[input.sort] ? sorts[input.sort] : sorts.newest;
   const pageSize = Math.min(48, Math.max(1, Math.trunc(Number(input.pageSize) || 12)));

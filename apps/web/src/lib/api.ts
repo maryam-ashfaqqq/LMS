@@ -24,6 +24,8 @@ type RequestOptions = {
 };
 
 type ErrorPayload = {
+  success?: boolean;
+  message?: string;
   error?: { message?: string; code?: string; fields?: Record<string, string[]> };
 };
 
@@ -47,10 +49,13 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
       cache: 'no-store',
     });
   } catch {
-    throw new ApiError(0, 'The Oakline API is not reachable. Start the backend and check NEXT_PUBLIC_API_URL.', 'NETWORK');
+    throw new ApiError(0, 'The LearnHub API is not reachable. Start the backend and check NEXT_PUBLIC_API_URL.', 'NETWORK');
   }
 
   if (response.status === 204) return undefined as T;
+  if (response.status === 502 || response.status === 504) {
+    throw new ApiError(response.status, 'Server is down, please try again in a minute.', 'BAD_GATEWAY');
+  }
   const text = await response.text();
   let payload: ErrorPayload | null = null;
   if (text) {
@@ -60,11 +65,11 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
       throw new ApiError(response.status, 'The server returned a response that could not be read.', 'BAD_RESPONSE');
     }
   }
-  if (!response.ok) {
+  if (!response.ok || payload?.success === false) {
     const error = payload?.error;
     throw new ApiError(
       response.status,
-      error?.message || 'The request could not be completed.',
+      error?.message || payload?.message || 'The request could not be completed.',
       error?.code || 'REQUEST_FAILED',
       error?.fields,
     );
@@ -73,7 +78,10 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 }
 
 export function errorMessage(error: unknown) {
-  if (error instanceof ApiError) return error.message;
+  if (error instanceof ApiError) {
+    if (error.status === 502 || error.status === 504) return 'Server is down, please try again in a minute.';
+    return error.message;
+  }
   if (error instanceof Error) return error.message;
   return 'Something went wrong.';
 }
@@ -103,7 +111,7 @@ export function qs(params: Record<string, string | number | undefined | null>) {
 }
 
 export function dashboardPath(role: Role) {
-  if (role === 'admin') return '/dashboard/admin';
+  if (role === 'admin') return '/admin';
   if (role === 'instructor') return '/dashboard/instructor';
   return '/dashboard/student';
 }

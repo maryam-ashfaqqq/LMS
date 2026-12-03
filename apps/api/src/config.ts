@@ -20,7 +20,8 @@ if (!/^[A-Za-z0-9_]+$/.test(dbName)) {
 export const config = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: Number(process.env.PORT ?? 4000),
-  webOrigin: process.env.WEB_ORIGIN?.trim() || 'http://localhost:3000',
+  webOrigin: process.env.WEB_ORIGIN?.trim() || process.env.FRONTEND_URL?.trim() || 'http://localhost:3000',
+  frontendUrl: (process.env.FRONTEND_URL?.trim() || process.env.WEB_ORIGIN?.trim() || 'http://localhost:3000').replace(/\/$/, ''),
   apiPublicUrl: (process.env.API_PUBLIC_URL?.trim() || 'http://localhost:4000').replace(/\/$/, ''),
   jwtSecret: requiredInProduction('JWT_SECRET', process.env.JWT_SECRET, 'dev-only-change-me'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN?.trim() || '7d',
@@ -38,7 +39,14 @@ export const config = {
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || '',
   uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR?.trim() || 'uploads'),
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB ?? 8),
+  smtp: {
+    host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: process.env.SMTP_SECURE?.trim().toLowerCase() === 'true',
+    user: process.env.EMAIL_USER?.trim() || process.env.SMTP_USER?.trim() || '',
+    pass: process.env.EMAIL_PASS || process.env.SMTP_PASS || '',
+  },
 };
 
 export const paymentNotConfiguredMessage =
-  'Paid checkout needs a payment provider. Set STRIPE_SECRET_KEY to a Stripe test key and STRIPE_WEBHOOK_SECRET so Oakline can confirm payment with Stripe. Card numbers are never stored here, and an order is not marked paid without the provider.';
+  'Paid checkout needs a payment provider. Set STRIPE_SECRET_KEY to a Stripe test key and STRIPE_WEBHOOK_SECRET so LearnHub can confirm payment with Stripe. Card numbers are never stored here, and an order is not marked paid without the provider.';
